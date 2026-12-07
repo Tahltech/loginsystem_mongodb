@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+
+    <link rel="stylesheet" href="../src/auth.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <div id="errorMessage" class="alert-message"></div>
+
+        <!-- login page -->
+        <section class="auth-card" id="login">
+
+            <div class="auth-header">
+                <h1>Welcome <span>Back!</span></h1>
+                <p>Login to continue to your account.</p>
+            </div>
+
+            <form action="#" id="loginForm">
+
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="#signup" onclick="showSignup()">Sign up</a>
+            </p>
+
+        </section>
+
+
+        <!-- signup page -->
+        <section class="auth-card hidden" id="signup">
+
+            <div class="auth-header">
+                <h1>Create <span>Account</span></h1>
+                <p>Sign up to get started with us.</p>
+            </div>
+
+            <form action="#" id="signupForm">
+
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="signup-name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="signup-email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input
+                        type="password"
+                        id="signup-password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#login" onclick="showLogin()">Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+
+
+    <script  src="../src/main.js"></script>
+
+</body>
+</html>

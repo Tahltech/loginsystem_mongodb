@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB Dashboard</title>
+    <link rel="stylesheet" href="../src/dashboard.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h2>Mongo<span>DB</span> Lab</h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#users">Users</a>
+            <a href="#about">About MongoDB</a>
+        </nav>
+
+        <a href="auth.html" class="logout">Logout</a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <div>
+                <p class="subtitle">DATABASE MANAGEMENT SYSTEM</p>
+
+                <h1>Welcome to MongoDB Lab</h1>
+
+                <p>
+                    Explore how MongoDB stores, manages and retrieves
+                    data through a simple user management system.
+                </p>
+            </div>
+
+            <div class="mongodb-icon">
+                <span><img src="../public/MongoDB.svg" alt="mongodb-icon"></span>
+            </div>
+
+        </section>
+
+
+        <section class="info-grid">
+
+            <div class="info-card">
+                <p>Database</p>
+                <h3>myDatabase</h3>
+            </div>
+
+            <div class="info-card">
+                <p>Collection</p>
+                <h3>users</h3>
+            </div>
+
+            <div class="info-card">
+                <p>Database Type</p>
+                <h3>NoSQL</h3>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT MONGODB -->
+        <section class="about-section" id="about">
+
+            <h2>What is MongoDB?</h2>
+
+            <p>
+                MongoDB is a NoSQL database that stores information
+                in flexible, JSON-like documents called BSON.
+                Unlike traditional relational databases, MongoDB
+                stores data in collections instead of tables.
+            </p>
+
+            <div class="concept-grid">
+
+                <div class="concept-card">
+                    <h3>01. Database</h3>
+                    <p>
+                        A database contains collections where
+                        related information is stored.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>02. Collection</h3>
+                    <p>
+                        A collection is a group of documents,
+                        similar to a table in SQL.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>03. Document</h3>
+                    <p>
+                        A document stores individual records
+                        using key-value pairs.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="users-section" id="users">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>User Management</h2>
+                    <p>Manage the users stored in your MongoDB database.</p>
+                </div>
+
+                <button class="add-btn" onclick="showForm()">
+                    + Add User
+                </button>
+
+            </div>
+
+
+            <div class="user-form hidden" id="userForm">
+
+                <h3>Add New User</h3>
+
+                <form id="addUserForm">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email address"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="add-btn">
+                        Save User
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="hideForm()"
+                    >
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- USERS TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable">
+
+                        <!-- Users will be loaded from MongoDB here -->
+
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                No users loaded yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATABASE DOCUMENT EXAMPLE -->
+        <section class="document-section">
+
+            <h2>How MongoDB Stores Data</h2>
+
+            <p>Example of a user document inside the users collection:</p>
+
+            <pre><code>{
+  "_id": "ObjectId(...)",
+  "name": "John Doe",
+  "email": "john@example.com",
+  "status": "active"
+}</code></pre>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>MongoDB Lab | Learning Backend Development</p>
+        </footer>
+
+    </main>
+
+
+    <!-- TEMPORARY FORM DISPLAY SCRIPT -->
+    <script>
+
+        function showForm() {
+            document.getElementById("userForm")
+                .classList.remove("hidden");
+        }
+
+        function hideForm() {
+            document.getElementById("userForm")
+                .classList.add("hidden");
+        }
+
+    </script>
+
+</body>
+</html>
+
